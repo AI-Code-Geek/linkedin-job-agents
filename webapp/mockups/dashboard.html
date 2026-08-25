@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Agent — Dashboard (mockup)</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+  body { background:#f5f6f8; }
+  .navbar-brand { font-weight:600; }
+  .sidebar { background:#fff; border-radius:.5rem; box-shadow:0 1px 3px rgba(0,0,0,.06); padding:1rem; }
+  .job-card { background:#fff; border-radius:.5rem; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  .job-card.is-rejected { opacity:.45; }
+  .job-card.is-selected { outline:2px solid #0d6efd; }
+  .tier-strong { background:#198754; }
+  .tier-good { background:#0d6efd; }
+  .tier-possible { background:#6c757d; }
+  .status-new { background:#6c757d; }
+  .status-selected { background:#0d6efd; }
+  .status-applied { background:#198754; }
+  .status-blocked { background:#dc3545; }
+  .status-rejected { background:#adb5bd; }
+  .job-title { font-weight:600; }
+  .job-meta { font-size:.85rem; color:#6c757d; }
+  .match-note { font-size:.85rem; color:#495057; font-style:italic; }
+  #runBanner { display:none; }
+  .filter-group label { font-weight:500; font-size:.9rem; }
+  .form-check-label { font-size:.9rem; }
+  .summary-pill { font-size:.8rem; }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white border-bottom shadow-sm mb-4">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="#"><i class="bi bi-briefcase-fill me-2"></i>Job Agent</a>
+    <div class="d-flex gap-2 ms-auto">
+      <a href="preferences.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-sliders me-1"></i>Preferences</a>
+      <button class="btn btn-outline-secondary btn-sm disabled"><i class="bi bi-clock-history me-1"></i>History</button>
+      <button class="btn btn-primary btn-sm" id="runSearchBtn"><i class="bi bi-search me-1"></i>Run New Search</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid px-4 pb-5">
+
+  <div id="runBanner" class="alert alert-primary align-items-center gap-3 mb-4" role="alert">
+    <div class="spinner-border spinner-border-sm"></div>
+    <div class="flex-grow-1">
+      <strong id="runBannerTitle">Run status</strong>
+      <div id="runBannerDetail" class="small">…</div>
+    </div>
+  </div>
+
+  <div class="row mb-4 g-2">
+    <div class="col-auto"><span class="badge bg-secondary-subtle text-secondary-emphasis border summary-pill" id="countTotal">33 total</span></div>
+    <div class="col-auto"><span class="badge bg-secondary-subtle text-secondary-emphasis border summary-pill" id="countNew">— new</span></div>
+    <div class="col-auto"><span class="badge bg-primary-subtle text-primary-emphasis border summary-pill" id="countSelected">— selected</span></div>
+    <div class="col-auto"><span class="badge bg-success-subtle text-success-emphasis border summary-pill" id="countApplied">— applied</span></div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-3">
+      <div class="sidebar">
+        <h6 class="fw-semibold mb-3"><i class="bi bi-funnel me-1"></i>Filters</h6>
+
+        <div class="filter-group mb-3">
+          <label class="d-block mb-1">Status</label>
+          <div class="form-check"><input class="form-check-input filter-status" type="checkbox" value="new" checked id="fsNew"><label class="form-check-label" for="fsNew">New</label></div>
+          <div class="form-check"><input class="form-check-input filter-status" type="checkbox" value="selected" checked id="fsSel"><label class="form-check-label" for="fsSel">Selected</label></div>
+          <div class="form-check"><input class="form-check-input filter-status" type="checkbox" value="applied" checked id="fsApp"><label class="form-check-label" for="fsApp">Applied</label></div>
+          <div class="form-check"><input class="form-check-input filter-status" type="checkbox" value="blocked" checked id="fsBlk"><label class="form-check-label" for="fsBlk">Blocked</label></div>
+          <div class="form-check"><input class="form-check-input filter-status" type="checkbox" value="rejected" id="fsRej"><label class="form-check-label" for="fsRej">Rejected</label></div>
+        </div>
+
+        <div class="filter-group mb-3">
+          <label class="d-block mb-1">Match tier</label>
+          <div class="form-check"><input class="form-check-input filter-tier" type="checkbox" value="Strong" checked id="ftStrong"><label class="form-check-label" for="ftStrong">Strong</label></div>
+          <div class="form-check"><input class="form-check-input filter-tier" type="checkbox" value="Good" checked id="ftGood"><label class="form-check-label" for="ftGood">Good</label></div>
+          <div class="form-check"><input class="form-check-input filter-tier" type="checkbox" value="Possible" checked id="ftPoss"><label class="form-check-label" for="ftPoss">Possible</label></div>
+        </div>
+
+        <div class="filter-group mb-3">
+          <label class="d-block mb-1">Workplace type</label>
+          <div class="form-check"><input class="form-check-input filter-wt" type="checkbox" value="On-site" checked id="fwOn"><label class="form-check-label" for="fwOn">On-site</label></div>
+          <div class="form-check"><input class="form-check-input filter-wt" type="checkbox" value="Hybrid" checked id="fwHy"><label class="form-check-label" for="fwHy">Hybrid</label></div>
+          <div class="form-check"><input class="form-check-input filter-wt" type="checkbox" value="Remote" checked id="fwRe"><label class="form-check-label" for="fwRe">Remote</label></div>
+        </div>
+
+        <div class="filter-group mb-3">
+          <label class="d-block mb-1" for="searchBox">Company / keyword</label>
+          <input type="text" class="form-control form-control-sm" id="searchBox" placeholder="e.g. AWS, Architect">
+        </div>
+
+        <button class="btn btn-outline-secondary btn-sm w-100" id="clearFiltersBtn">Clear filters</button>
+      </div>
+    </div>
+
+    <div class="col-lg-9">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="text-muted small" id="resultCount">Showing 33 jobs</div>
+        <button class="btn btn-primary" id="applySelectedBtn" disabled>
+          <i class="bi bi-send-check me-1"></i>Apply Selected (<span id="selectedCount">0</span>)
+        </button>
+      </div>
+
+      <div id="jobList" class="d-flex flex-column gap-3"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const jobs = [
+  { id:"4451248325", title:"AI Solution Architect", company:"Koch", location:"Plano, TX", workplace_type:"On-site", apply_type:"External", salary_range:null, match_tier:"Strong", match_notes:"Exact title + exact Plano/DFW location match to profile target", status:"new", link:"https://www.linkedin.com/jobs/view/4451248325/" },
+  { id:"4455921724", title:"Sr. GenAI Specialist Solutions Architect, Agentic AI", company:"Amazon Web Services (AWS)", location:"Dallas, TX", workplace_type:"On-site", apply_type:"External", salary_range:null, match_tier:"Strong", match_notes:"GenAI + agentic AI + DFW — near-perfect domain and location fit", status:"new", link:"https://www.linkedin.com/jobs/view/4455921724/" },
+  { id:"4456402585", title:"Agentic AI & MCP Architect", company:"Apex Systems", location:"Home Acres, MD", workplace_type:"Remote", apply_type:"External", salary_range:null, match_tier:"Strong", match_notes:"Direct overlap with current employer's Spring AI MCP framework/SDK work", status:"selected", link:"https://www.linkedin.com/jobs/view/4456402585/" },
+  { id:"4428497014", title:"Chief Engineer, AI Developer Experience & Platform", company:"Kaiser Permanente", location:"Greensboro, NC", workplace_type:"Remote", apply_type:"External", salary_range:"$147.9K-$191.4K", match_tier:"Strong", match_notes:"AI dev-tooling governance — mirrors current employer's AI Capability Registry work", status:"applied", link:"https://www.linkedin.com/jobs/view/4428497014/" },
+  { id:"4417182003", title:"Applied AI Architect", company:"OpenAI", location:"New York, NY", workplace_type:"Hybrid", apply_type:"External", salary_range:null, match_tier:"Strong", match_notes:"Top-tier AI company, architect-level applied AI role", status:"new", link:"https://www.linkedin.com/jobs/view/4417182003/" },
+  { id:"4453496412", title:"Principal AI Applied Engineer", company:"Humana", location:"Frisco, TX", workplace_type:"On-site", apply_type:"External", salary_range:null, match_tier:"Strong", match_notes:"Principal-level applied AI engineering, DFW area", status:"blocked", status_notes:"CAPTCHA on Workday sign-in", link:"https://www.linkedin.com/jobs/view/4453496412/" },
+  { id:"4454412852", title:"Lead/Principal Software Engineer (AWS, Java/Python)", company:"Toyota North America", location:"Plano, TX", workplace_type:"On-site", apply_type:"External", salary_range:null, match_tier:"Strong", match_notes:"Exact tech stack (AWS, Java, Python) + Plano location", status:"new", link:"https://www.linkedin.com/jobs/view/4454412852/" },
+  { id:"4453738799", title:"Principal AI Software Engineer, Product", company:"brightwheel", location:"United States", workplace_type:"Remote", apply_type:"External", salary_range:"$194K-$263K", match_tier:"Strong", match_notes:"Principal AI software engineer, fully remote", status:"new", link:"https://www.linkedin.com/jobs/view/4453737799/" },
+  { id:"4398028755", title:"Principal Staff Software Engineer, AI Advertiser Growth", company:"LinkedIn", location:"Mountain View, CA", workplace_type:"On-site", apply_type:"Easy Apply", salary_range:null, match_tier:"Good", match_notes:"Principal/Staff-level AI engineering at major tech company", status:"new", link:"https://www.linkedin.com/jobs/view/4398028755/" },
+  { id:"4453451173", title:"Principal Strategy Architect", company:"TEKsystems", location:"Dallas, TX", workplace_type:"Remote", apply_type:"External", salary_range:null, match_tier:"Possible", match_notes:"Principal architect level, DFW", status:"rejected", link:"https://www.linkedin.com/jobs/view/4453451173/" },
+  { id:"4434686574", title:"BCG Platinion | Lead AI Tech Architect - AI Platforms", company:"Boston Consulting Group (BCG)", location:"Nashville, TN", workplace_type:"On-site", apply_type:"External", salary_range:null, match_tier:"Strong", match_notes:"Lead AI platform architecture at top-tier consultancy", status:"new", link:"https://www.linkedin.com/jobs/view/4434686574/" },
+  { id:"4455703319", title:"Lead AI Engineer -- Advanced AI (applied ML, LLMs, agentic AI, ML Ops)", company:"Target", location:"Brooklyn Park, MN", workplace_type:"Hybrid", apply_type:"External", salary_range:null, match_tier:"Strong", match_notes:"Applied ML, LLMs, agentic AI — strong domain overlap", status:"selected", link:"https://www.linkedin.com/jobs/view/4455703319/" },
+];
+
+const jobListEl = document.getElementById('jobList');
+const badge = (cls, text) => `<span class="badge ${cls} rounded-pill">${text}</span>`;
+const tierClass = t => t === 'Strong' ? 'tier-strong' : t === 'Good' ? 'tier-good' : 'tier-possible';
+const statusClass = s => 'status-' + s;
+
+function render() {
+  const statusFilters = [...document.querySelectorAll('.filter-status:checked')].map(c => c.value);
+  const tierFilters = [...document.querySelectorAll('.filter-tier:checked')].map(c => c.value);
+  const wtFilters = [...document.querySelectorAll('.filter-wt:checked')].map(c => c.value);
+  const q = document.getElementById('searchBox').value.trim().toLowerCase();
+
+  const visible = jobs.filter(j =>
+    statusFilters.includes(j.status) &&
+    tierFilters.includes(j.match_tier) &&
+    wtFilters.includes(j.workplace_type) &&
+    (q === '' || j.title.toLowerCase().includes(q) || j.company.toLowerCase().includes(q))
+  );
+
+  document.getElementById('resultCount').textContent = `Showing ${visible.length} of ${jobs.length} jobs`;
+
+  jobListEl.innerHTML = visible.map(j => `
+    <div class="job-card p-3 ${j.status==='rejected'?'is-rejected':''} ${j.status==='selected'?'is-selected':''}">
+      <div class="d-flex justify-content-between">
+        <div>
+          <div class="job-title">${j.title}</div>
+          <div class="job-meta">${j.company} &middot; ${j.location} &middot; ${j.workplace_type} &middot; ${j.apply_type}${j.salary_range ? ' &middot; ' + j.salary_range : ''}</div>
+          <div class="match-note mt-1">${j.match_notes}</div>
+          ${j.status_notes ? `<div class="text-danger small mt-1"><i class="bi bi-exclamation-triangle me-1"></i>${j.status_notes}</div>` : ''}
+        </div>
+        <div class="text-end" style="min-width:160px">
+          <div class="mb-2">${badge(tierClass(j.match_tier), j.match_tier)} ${badge(statusClass(j.status), j.status)}</div>
+          <div class="btn-group btn-group-sm" role="group">
+            ${j.status === 'new' ? `<button class="btn btn-outline-primary" onclick="setStatus('${j.id}','selected')"><i class="bi bi-check2"></i> Select</button>` : ''}
+            ${j.status === 'selected' ? `<button class="btn btn-outline-secondary" onclick="setStatus('${j.id}','new')"><i class="bi bi-x"></i> Unselect</button>` : ''}
+            ${(j.status === 'new' || j.status === 'selected') ? `<button class="btn btn-outline-danger" onclick="setStatus('${j.id}','rejected')"><i class="bi bi-trash3"></i></button>` : ''}
+            <a class="btn btn-outline-secondary" href="${j.link}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('') || `<div class="text-center text-muted py-5"><i class="bi bi-inbox display-4 d-block mb-2"></i>No jobs match these filters.</div>`;
+
+  updateCounts();
+}
+
+function updateCounts() {
+  const by = s => jobs.filter(j => j.status === s).length;
+  document.getElementById('countTotal').textContent = `${jobs.length} total`;
+  document.getElementById('countNew').textContent = `${by('new')} new`;
+  document.getElementById('countSelected').textContent = `${by('selected')} selected`;
+  document.getElementById('countApplied').textContent = `${by('applied')} applied`;
+  const selCount = by('selected');
+  document.getElementById('selectedCount').textContent = selCount;
+  document.getElementById('applySelectedBtn').disabled = selCount === 0;
+}
+
+function setStatus(id, status) {
+  const job = jobs.find(j => j.id === id);
+  if (job) job.status = status;
+  render();
+}
+
+document.querySelectorAll('.filter-status, .filter-tier, .filter-wt').forEach(el => el.addEventListener('change', render));
+document.getElementById('searchBox').addEventListener('input', render);
+document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+  document.querySelectorAll('.filter-status, .filter-tier, .filter-wt').forEach(el => el.checked = true);
+  document.getElementById('searchBox').value = '';
+  render();
+});
+
+document.getElementById('applySelectedBtn').addEventListener('click', () => {
+  const selected = jobs.filter(j => j.status === 'selected');
+  if (!selected.length) return;
+  const banner = document.getElementById('runBanner');
+  banner.style.display = 'flex';
+  document.getElementById('runBannerTitle').textContent = `Applying to ${selected.length} selected job${selected.length>1?'s':''}…`;
+  let i = 0;
+  const step = () => {
+    if (i >= selected.length) {
+      document.getElementById('runBannerDetail').textContent = 'Done — draft saved / left open for manual submit. Nothing was auto-submitted.';
+      setTimeout(() => { banner.style.display = 'none'; render(); }, 2000);
+      return;
+    }
+    document.getElementById('runBannerDetail').textContent = `Filling application for ${selected[i].title} at ${selected[i].company}…`;
+    selected[i].status = 'applied';
+    i++;
+    setTimeout(step, 1200);
+  };
+  setTimeout(step, 800);
+});
+
+document.getElementById('runSearchBtn').addEventListener('click', () => {
+  const banner = document.getElementById('runBanner');
+  banner.style.display = 'flex';
+  document.getElementById('runBannerTitle').textContent = 'Running /find-jobs…';
+  document.getElementById('runBannerDetail').textContent = 'Searching LinkedIn against data/input/search-preferences.json…';
+  setTimeout(() => {
+    document.getElementById('runBannerDetail').textContent = 'Done — see new "New" jobs below (this mockup does not fetch real results).';
+    setTimeout(() => banner.style.display = 'none', 2000);
+  }, 2500);
+});
+
+render();
+</script>
+</body>
+</html>

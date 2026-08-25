@@ -1,0 +1,29 @@
+# Runtime / local-only state — the files below ship with placeholder content in git so the repo
+# is usable out of the box. Once you fill them in with your own real info, consider
+# `git update-index --skip-worktree <file>` instead of gitignoring them outright, so future
+# template updates don't silently overwrite your local edits.
+
+# Per-job generated resumes (will contain your real experience once you use the tool)
+data/tailored/*
+!data/tailored/.gitkeep
+resume/tailored/*
+!resume/tailored/.gitkeep
+
+# Claude Code local session state
+.claude/scheduled_tasks.lock
+
+# IDE
+.idea/
+.vscode/
+
+# --- webapp/backend (Python / FastAPI) ---
+webapp/backend/.venv/
+webapp/backend/__pycache__/
+webapp/backend/**/__pycache__/
+webapp/backend/*.pyc
+
+# --- webapp/frontend (Next.js) ---
+webapp/frontend/node_modules/
+webapp/frontend/.next/
+webapp/frontend/.env.local
+webapp/frontend/tsconfig.tsbuildinfo

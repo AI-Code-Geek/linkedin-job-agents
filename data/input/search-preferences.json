@@ -1,0 +1,29 @@
+{
+  "_comment": "Job search filters used by the linkedin-job-finder skill (Step 1). Edit this file to control which jobs get searched for and surfaced in reports/consolidated-report.json. See .claude/skills/linkedin-job-finder/SKILL.md for how each field maps to LinkedIn search filters.",
+  "target_titles": [
+    "Principal AI Engineer",
+    "Principal Software Engineer",
+    "Principal AI Architect",
+    "AI Solution Architect",
+    "Director of Software Engineering"
+  ],
+  "locations": [
+    "United States"
+  ],
+  "workplace_type": [
+    "On-site",
+    "Hybrid",
+    "Remote"
+  ],
+  "date_posted_days": 7,
+  "experience_level": [],
+  "easy_apply_only": false,
+  "excluded_companies": [],
+  "excluded_keywords": [
+    "Junior",
+    "Intern",
+    "Entry Level"
+  ],
+  "min_salary": null,
+  "max_results": 1
+}

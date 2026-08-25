@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Agent — Search Preferences (mockup)</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+  body { background:#f5f6f8; }
+  .navbar-brand { font-weight:600; }
+  .panel { background:#fff; border-radius:.5rem; box-shadow:0 1px 3px rgba(0,0,0,.06); padding:1.5rem; }
+  .chip-input { display:flex; flex-wrap:wrap; gap:.4rem; padding:.4rem; border:1px solid #ced4da; border-radius:.375rem; min-height:44px; }
+  .chip-input input { border:none; outline:none; flex:1; min-width:120px; }
+  .chip { background:#e7f1ff; color:#0d6efd; border-radius:1rem; padding:.15rem .6rem; font-size:.85rem; display:flex; align-items:center; gap:.35rem; }
+  .chip .remove { cursor:pointer; font-weight:700; }
+  .section-title { font-weight:600; border-bottom:1px solid #eee; padding-bottom:.5rem; margin-bottom:1rem; }
+  .help-text { font-size:.8rem; color:#6c757d; }
+  #savedToast { display:none; }
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white border-bottom shadow-sm mb-4">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="dashboard.html"><i class="bi bi-briefcase-fill me-2"></i>Job Agent</a>
+    <div class="d-flex gap-2 ms-auto">
+      <a href="dashboard.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-grid me-1"></i>Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container px-4 pb-5" style="max-width:820px">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0"><i class="bi bi-sliders me-2"></i>Search Preferences</h4>
+    <span class="text-muted small">data/input/search-preferences.json</span>
+  </div>
+
+  <div id="savedToast" class="alert alert-success py-2"><i class="bi bi-check-circle me-1"></i>Preferences saved.</div>
+
+  <div class="panel mb-4">
+    <div class="section-title">Target titles</div>
+    <div class="chip-input" id="titlesChips">
+      <input type="text" placeholder="Type a title and press Enter…">
+    </div>
+    <div class="help-text mt-2">Each title is searched separately on LinkedIn.</div>
+  </div>
+
+  <div class="panel mb-4">
+    <div class="section-title">Locations</div>
+    <div class="chip-input" id="locationsChips">
+      <input type="text" placeholder="e.g. United States, Remote…">
+    </div>
+    <div class="help-text mt-2">One search is run per title × location combination.</div>
+  </div>
+
+  <div class="panel mb-4">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="section-title">Workplace type</div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="wtOnsite" checked><label class="form-check-label" for="wtOnsite">On-site</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="wtHybrid" checked><label class="form-check-label" for="wtHybrid">Hybrid</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="wtRemote" checked><label class="form-check-label" for="wtRemote">Remote</label></div>
+      </div>
+      <div class="col-md-6">
+        <div class="section-title">Experience level</div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="elMid"><label class="form-check-label" for="elMid">Mid-Senior</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="elDirector"><label class="form-check-label" for="elDirector">Director</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="elExecutive"><label class="form-check-label" for="elExecutive">Executive</label></div>
+        <div class="help-text mt-1">Leave unchecked = no experience-level filter.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel mb-4">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <label class="form-label fw-semibold" for="datePosted">Date posted</label>
+        <select class="form-select" id="datePosted">
+          <option value="1">Past 24 hours</option>
+          <option value="7" selected>Past week</option>
+          <option value="14">Past 2 weeks</option>
+          <option value="30">Past month</option>
+          <option value="0">Any time</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-semibold" for="maxResults">Max results per run</label>
+        <input type="number" class="form-control" id="maxResults" value="25" min="1" max="200">
+        <div class="help-text mt-1">Best matches kept if more qualify.</div>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-semibold" for="minSalary">Minimum salary (optional)</label>
+        <div class="input-group">
+          <span class="input-group-text">$</span>
+          <input type="number" class="form-control" id="minSalary" placeholder="e.g. 180000">
+        </div>
+      </div>
+    </div>
+    <div class="form-check form-switch mt-4">
+      <input class="form-check-input" type="checkbox" id="easyApplyOnly">
+      <label class="form-check-label fw-semibold" for="easyApplyOnly">Easy Apply only</label>
+    </div>
+  </div>
+
+  <div class="panel mb-4">
+    <div class="section-title">Excluded companies</div>
+    <div class="chip-input" id="excludedCompaniesChips">
+      <input type="text" placeholder="Type a company name and press Enter…">
+    </div>
+  </div>
+
+  <div class="panel mb-4">
+    <div class="section-title">Excluded keywords</div>
+    <div class="chip-input" id="excludedKeywordsChips">
+      <input type="text" placeholder="e.g. Junior, Intern…">
+    </div>
+    <div class="help-text mt-2">Jobs whose title contains any of these are dropped before scoring.</div>
+  </div>
+
+  <div class="d-flex gap-2 justify-content-end">
+    <button class="btn btn-outline-primary" id="saveRunBtn"><i class="bi bi-play-fill me-1"></i>Save &amp; Run Search Now</button>
+    <button class="btn btn-primary" id="saveBtn"><i class="bi bi-check2 me-1"></i>Save Preferences</button>
+  </div>
+</div>
+
+<script>
+const seed = {
+  target_titles: ["Principal AI Engineer","Principal Software Engineer","Principal AI Architect","AI Solution Architect","Director of Software Engineering"],
+  locations: ["United States"],
+  excluded_companies: [],
+  excluded_keywords: ["Junior","Intern","Entry Level"]
+};
+
+function makeChipInput(containerId, initial) {
+  const container = document.getElementById(containerId);
+  const input = container.querySelector('input');
+  const items = [...initial];
+
+  function renderChips() {
+    container.querySelectorAll('.chip').forEach(c => c.remove());
+    items.forEach((val, idx) => {
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.innerHTML = `${val} <span class="remove" data-idx="${idx}">&times;</span>`;
+      chip.querySelector('.remove').addEventListener('click', () => { items.splice(idx,1); renderChips(); });
+      container.insertBefore(chip, input);
+    });
+  }
+
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && input.value.trim()) {
+      e.preventDefault();
+      items.push(input.value.trim());
+      input.value = '';
+      renderChips();
+    }
+  });
+
+  renderChips();
+}
+
+makeChipInput('titlesChips', seed.target_titles);
+makeChipInput('locationsChips', seed.locations);
+makeChipInput('excludedCompaniesChips', seed.excluded_companies);
+makeChipInput('excludedKeywordsChips', seed.excluded_keywords);
+
+function showSaved(msg) {
+  const t = document.getElementById('savedToast');
+  t.innerHTML = `<i class="bi bi-check-circle me-1"></i>${msg}`;
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 2500);
+}
+
+document.getElementById('saveBtn').addEventListener('click', () => showSaved('Preferences saved to data/input/search-preferences.json.'));
+document.getElementById('saveRunBtn').addEventListener('click', () => showSaved('Preferences saved — /find-jobs launched, check the Dashboard for progress.'));
+</script>
+</body>
+</html>

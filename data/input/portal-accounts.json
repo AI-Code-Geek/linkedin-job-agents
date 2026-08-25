@@ -1,0 +1,6 @@
+{
+  "_comment": "Local-only credential store for job-portal accounts (Workday, Greenhouse, iCIMS, etc.) created on behalf of the user. Never commit your real values here — replace the placeholders below with your own before running the apply-jobs skill. Plaintext by design per the original user's explicit choice; use a secrets manager instead if that's not acceptable for your use.",
+  "default_email": "you@example.com",
+  "default_password": "REPLACE_ME",
+  "accounts": []
+}

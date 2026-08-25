@@ -1,0 +1,59 @@
+{
+  "_comment": "Matching metadata distilled from data/master-resume-content.json, used by the linkedin-job-finder skill (Step 1) to score jobs against the candidate's actual background instead of re-reading the resume PDF on every run. Auto-generated/refreshed by that skill whenever the master resume changes — don't hand-maintain the derived lists below except title_synonyms and exclude_signals, which you can freely edit to widen/narrow matching. This file ships with sample data matching the fictional resume in master-resume-content.json — it regenerates automatically once you replace that file with your own background.",
+  "generated_from": "data/master-resume-content.json",
+  "generated_at": "2026-08-19",
+
+  "identity": {
+    "current_title": "Principal AI Solution Architect",
+    "current_company": "Meridian Cloud Systems",
+    "seniority_level": "Principal / Staff / Director-equivalent",
+    "years_experience_total": 12,
+    "years_experience_ai_genai": 3,
+    "base_location": "Austin, TX",
+    "open_to_locations": ["Remote", "Hybrid"]
+  },
+
+  "seniority_keywords": [
+    "Principal", "Staff", "Lead", "Director", "VP", "SVP", "Chief", "Head of", "Senior Manager",
+    "Distinguished", "Fellow"
+  ],
+
+  "core_domains": [
+    "Agentic AI / Multi-Agent Orchestration",
+    "GenAI / LLM / RAG",
+    "Model Context Protocol (MCP)",
+    "AI Solution Architecture & Blueprints",
+    "Cloud-Native Architecture (AWS)",
+    "Enterprise Integration & Legacy Modernization",
+    "Responsible AI, Security & Governance",
+    "MLOps / LLMOps"
+  ],
+
+  "must_have_keywords": [
+    "Agentic AI", "Multi-Agent", "RAG", "Vector Embeddings", "Prompt Engineering",
+    "Model Governance", "Responsible AI", "LangGraph", "LangChain", "Claude Agent SDK",
+    "Claude Code", "OpenHands", "Model Context Protocol", "MCP", "Spring AI MCP",
+    "AWS", "EKS", "Kubernetes", "Terraform", "CI/CD", "GitOps",
+    "Microservices", "Event-Driven", "Kafka", "Spring Boot", "REST",
+    "Zero-Trust", "OIDC", "JWT", "RBAC", "Threat Modeling",
+    "Java", "Python", "Solution Architecture", "Enterprise Architecture"
+  ],
+
+  "nice_to_have_keywords": [
+    "Google Gemini", "OpenAI", "GitHub Copilot", "Helm", "Jenkins", "GitHub Actions",
+    "Ansible", "RabbitMQ", "Webflux", "OSGi", "Dynatrace", "Splunk", "Grafana", "ELK",
+    "OpenTelemetry", "JavaScript", "TypeScript", "SQL"
+  ],
+
+  "title_synonyms": [
+    "Principal AI Engineer", "Principal Software Engineer", "Principal AI Architect",
+    "AI Solution Architect", "Director of Software Engineering", "Staff AI Engineer",
+    "Staff Software Engineer", "Lead AI Engineer", "AI Architect", "Principal Engineer",
+    "Chief Engineer", "VP of Engineering", "Director of AI", "Head of AI Engineering",
+    "Solutions Architect", "Applied AI Engineer", "AI Platform Architect"
+  ],
+
+  "exclude_signals": [
+    "Junior", "Entry Level", "Intern", "Associate Engineer", "New Grad", "Co-op"
+  ]
+}

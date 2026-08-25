@@ -1,0 +1,79 @@
+{
+  "_comment": "Structured source-of-truth extracted from resume/master-resume.pdf. Treat as the ONLY factual source for tailored resumes — tailoring may reorder/re-emphasize/select a subset of this content per job description, but must never add facts, titles, dates, employers, or claims not present here. This file ships with fully fictional sample data — replace it with your own background before using this template for a real job search.",
+  "header": {
+    "name": "ALEX MORGAN",
+    "tagline": "AI Solution Architect | Enterprise AI & Agentic AI Platforms | GenAI, LLM, RAG & Multi-Agent Systems",
+    "location_line": "Austin, TX • Open to Remote / Hybrid • 000-000-0000 • you@example.com",
+    "links": ["LinkedIn", "GitHub"]
+  },
+  "professional_summary": "AI Solution Architect and hands-on technical leader with 12+ years in solution architecture, technology consulting, software engineering, systems integration, and enterprise delivery — including 3+ years designing and delivering AI, GenAI, and agentic-AI solutions at scale. Translates ambiguous client and business requirements into fit-for-purpose AI solution blueprints, technical architectures, scope, effort estimates, delivery phasing, and MVP-to-scale implementation paths. Partners across delivery, security, SRE, governance, and business stakeholders to validate feasibility, integration complexity, data readiness, responsible-AI controls, and operational support.",
+  "core_competencies": [
+    "AI Solution Architecture & Blueprints", "Scope, Estimation & Delivery Planning", "MVP-to-Scale Roadmaps",
+    "Feasibility & Risk Assessment", "GenAI / LLM / RAG / Agentic AI", "Multi-Agent Orchestration",
+    "Cloud-Native Architecture (AWS)", "Enterprise Integration & Legacy Modernization",
+    "Responsible AI, Security & Governance", "Cross-Functional Collaboration", "Client-Facing Presentation",
+    "Reusable Patterns, Reference Architectures & BOMs"
+  ],
+  "technical_skills": {
+    "AI / GenAI & LLM": "Agentic AI, Multi-Agent Orchestration, RAG & Vector Embeddings, Prompt Engineering, Model Governance & Responsible AI, LangGraph, LangChain, Model Context Protocol (MCP), Subagents / Skills / Commands",
+    "LLM Providers & Platforms": "Model-agnostic, multi-provider architecture — Anthropic Claude, Google Gemini, OpenAI-based tooling; enterprise AI platform enablement; auto model selection & hybrid local + cloud routing",
+    "Cloud & DevOps / MLOps-LLMOps": "AWS (EKS, S3, Secrets Manager, CloudWatch, CloudFormation), Kubernetes, Helm, Terraform, Jenkins, GitHub Actions, Ansible, CI/CD & GitOps",
+    "Architecture & Backend": "Enterprise & Distributed Design Patterns, Microservices, Event-Driven (Kafka, RabbitMQ), Spring Boot, REST, API Gateway Design",
+    "Security, Identity & Governance": "Zero-Trust, OIDC/JWT, RBAC, Threat Modeling, Governed Skills/MCP Registry",
+    "Data & Observability": "Vector Databases / Embeddings, SLO/SLI Definition, Grafana, ELK, OpenTelemetry, CloudWatch",
+    "Languages": "Java, Python, JavaScript / TypeScript, SQL"
+  },
+  "experience": [
+    {
+      "company": "Meridian Cloud Systems",
+      "location": "Austin, TX",
+      "dates": "Mar 2021 – Present",
+      "title": "Principal AI Solution Architect",
+      "bullets": [
+        "Design fit-for-purpose enterprise agentic-AI solutions — producing solution blueprints, technical architectures, assumptions, dependencies, risks, and success criteria — and drive adoption across engineering, security, SRE, and governance teams.",
+        "Built a reusable multi-agent framework and developer SDK that became the internal standard, cutting time-to-market for production-grade agents and reducing time-to-first-agent from weeks to days.",
+        "Architected multi-agent autonomous systems (LangGraph, LangChain) that plan, build, test, and deploy code with minimal human intervention — adopted across multiple engineering teams.",
+        "Validated feasibility across integration complexity, data readiness, security, governance, and operational support for agent workloads running in isolated, ephemeral cloud containers.",
+        "Designed a model-agnostic AI cost & budget platform producing usage/cost KPIs and per-agent attribution for leadership visibility into spend across providers.",
+        "Engineered responsible-AI and governance controls: an internal Skills/MCP registry, SSO-to-agent authorization brokering, and secure gateways that eliminate ungoverned tool use.",
+        "Partnered with security on threat models and documented residual risk for sign-off; built AI-powered remediation tooling that helps identify and fix source-code vulnerabilities.",
+        "Partnered with SRE to define SLOs/SLIs and a support model for agentic services, establishing operational ownership and observability for production handoff."
+      ]
+    },
+    {
+      "company": "Northgate Digital",
+      "location": "Chicago, IL",
+      "dates": "Jul 2016 – Mar 2021",
+      "title": "Application Architect",
+      "bullets": [
+        "Architected middleware for high-volume transaction processing on Java/J2EE, Spring MVC, and Hibernate — owning solution design, integration approach, and delivery.",
+        "Implemented microservices REST solutions and containerized deployments; built CI/CD pipelines and centralized observability with Kafka and the ELK stack."
+      ]
+    },
+    {
+      "company": "Cascade Data Systems",
+      "location": "Denver, CO",
+      "dates": "Jan 2014 – Jun 2016",
+      "title": "Senior Software Engineer",
+      "bullets": [
+        "Developed enterprise portal modules and hardened servers via audit logging, RBAC, and platform migrations.",
+        "Led client-facing delivery of enterprise integrations, driving platform-migration and architecture decisions across consulting engagements."
+      ]
+    }
+  ],
+  "selected_solution_architecture_ai_initiatives": [
+    "Identity & Authorization Broker for Agentic Platforms — Broker patterns translating enterprise SSO into agentic-tool authorization; one-time authorization securely reused by agents across legacy and modern systems.",
+    "Modular Autonomous Software-Engineer Agent Fleet — Multi-agent platform with dedicated personas (Product Specifier, Code Generator, Sandbox Tester, DevOps Deployer) coordinated via state machines, with an isolated sandbox driving iterative self-correction.",
+    "Remote Isolated Sandbox for Agentic CLI Tools — Cloud-native platform running agentic CLIs in ephemeral containers with a custom traffic-governing proxy — safe, horizontally scalable adoption across a global developer group.",
+    "Model-Agnostic AI Cost & Budget Platform — Provider-agnostic platform combining persona-based usage, complexity-based model selection, and hybrid routing for per-agent cost attribution and leadership KPIs.",
+    "AI Capability Registry / Marketplace — Governed registry for safe, self-service discovery of approved skills, MCP servers, and agentic tools."
+  ],
+  "open_source_and_thought_leadership": [
+    "Maintains an open-source portfolio of LLM tool-calling and vector-embedding architecture samples.",
+    "Occasional speaker at local meetups on agentic AI and enterprise architecture patterns."
+  ],
+  "education_and_certifications": [
+    "M.S. Computer Science — Sample State University (2010–2012)",
+    "B.S. Computer Science — Sample State University (2006–2010)"
+  ]
+}
