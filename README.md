@@ -26,37 +26,12 @@ left ready for you to send yourself.
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    subgraph Step1["Step 1 — Discover (read-only)"]
-        C1["/find-jobs command"] --> A1["job-search agent"]
-        A1 --> S1["linkedin-job-finder skill"]
-        S1 --> B1[["Claude in Chrome<br/>(your logged-in browser)"]]
-        B1 --> LI[("LinkedIn")]
-        S1 --> R[("reports/consolidated-report.json")]
-    end
+![Two runs of the same pattern — command → agent → skill/tool — bridged by a human checkpoint. The apply run forks at a portal-detection decision point, handing Workday jobs to an isolated specialist agent while LinkedIn Easy Apply stays inline, and both paths merge back into one report file. No path on this page ever reaches Submit.](docs/images/job-pipeline-flow.png)
 
-    R --> H{{"Step 2 — Human review<br/>mark jobs 'selected'"}}
-
-    subgraph Step3["Step 3 — Apply (fills, never submits)"]
-        H --> C2["/apply-jobs command"]
-        C2 --> A2["application-submission agent"]
-        A2 --> S2["resume-tailor skill"]
-        A2 -->|"LinkedIn Easy Apply"| B2[["Claude in Chrome"]]
-        A2 -->|"Workday jobs"| W["workday agent"]
-        W --> B2
-        A2 --> LOG[("data/applications-log.md")]
-        A2 --> R
-    end
-
-    subgraph WebUI["Optional review UI — webapp/"]
-        FE["Next.js frontend :3005"] --> BE["FastAPI backend :8000"]
-        BE --> R
-        BE --> PJ[("data/input/*.json")]
-        BE -.->|"launches"| C1
-        BE -.->|"launches"| C2
-    end
-```
+The optional `webapp/` review UI (Next.js frontend on :3005, FastAPI backend on :8000) sits on top
+of this same pattern: it reads and writes `reports/consolidated-report.json` and `data/input/*.json`
+directly, and its **Run** buttons launch the same `/find-jobs` and `/apply-jobs` commands shown
+above — it's a second front door onto the same pipeline, not a separate implementation of it.
 
 | Piece | Role |
 |---|---|

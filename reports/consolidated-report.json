@@ -1,6 +1,6 @@
 {
   "_comment": "Canonical job-search data store. Written by the job-search agent (Step 1) and the application-submission agent (Step 3, which delegates portal-specific filling to specialists like the workday agent); consumed directly by the Next.js review UI (see webapp/DEVPLAN.md). Each job is uniquely keyed by `id` (the LinkedIn job id parsed from its link). Never delete a job on dedupe or user rejection — set status to \"rejected\" instead, so future searches don't re-surface it and history is preserved.",
   "schema_version": "1.0",
-  "last_updated": null,
+  "last_updated": "1970-01-01T00:00:00Z",
   "jobs": []
 }
