@@ -8,6 +8,10 @@ human (*is this job worth applying to?* and *is this application ready to send?*
 **The one rule that never bends: no agent, ever, clicks the final "Submit."** Every application is
 left ready for you to send yourself.
 
+📖 Read the full write-up: [LinkedIn Job Search and Apply Agents with Claude Code — A
+Human-in-the-Loop Multi-Agent Pipeline](https://aicodegeek.com/2026/08/24/LinkedIn-Job-Search-and-Apply-Agents-with-Claude-Code)
+on AI Code Geek.
+
 > This repo ships with placeholder personal data and a fictional sample resume. **Replace them with
 > your own before using it for a real job search** — see [Setup](#setup) below.
 
